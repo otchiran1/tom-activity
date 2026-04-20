@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zones of Regulation — Interactive Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #3B82C4; --blue-light: #DBEAFE; --blue-bg: #EFF6FF;
+  --green: #22865A; --green-light: #DCFCE7; --green-bg: #F0FDF4;
+  --yellow: #CA8A04; --yellow-light: #FEF9C3; --yellow-bg: #FEFCE8;
+  --red: #C53030; --red-light: #FEE2E2; --red-bg: #FEF2F2;
+  --text: #1E293B; --text-muted: #64748B;
+  --bg: #F1F5F9; --white: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* Header */
+.header { background: linear-gradient(135deg, #4A7C5F 0%, #2D5A3F 100%); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.header h1 { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 800; color: #fff; }
+.header-icon { font-size: 26px; }
+.header-right { display: flex; align-items: center; gap: 14px; }
+.score-display { background: rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 14px; color: #fff; font-weight: 600; font-size: 13px; backdrop-filter: blur(10px); }
+.score-display span { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; }
+.round-display { color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 500; }
+.btn-home { background: rgba(255,255,255,0.2); border: none; color: #fff; border-radius: 8px; padding: 6px 14px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(10px); transition: background 0.2s; }
+.btn-home:hover { background: rgba(255,255,255,0.35); }
+
+/* Main layout */
+.app { max-width: 1000px; margin: 0 auto; padding: 20px 16px 40px; }
+
+/* Screens */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ===== MAIN MENU ===== */
+.menu-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.menu-hero { background: linear-gradient(135deg, #4A7C5F 0%, #2D5A3F 100%); padding: 44px 32px 36px; text-align: center; }
+.menu-hero h1 { font-family: 'Nunito', sans-serif; font-size: 30px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+.menu-hero p { color: rgba(255,255,255,0.7); font-size: 14px; }
+.menu-zones-strip { display: flex; justify-content: center; gap: 16px; margin-top: 18px; }
+.menu-zones-strip span { font-size: 28px; }
+.menu-body { padding: 28px 24px 32px; }
+.menu-body > p { text-align: center; font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.activity-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.activity-option { border: 2px solid #E2E8F0; border-radius: 16px; padding: 28px 20px; text-align: center; cursor: pointer; transition: all 0.2s; background: #FAFBFC; }
+.activity-option:hover { border-color: var(--green); background: var(--green-bg); transform: translateY(-2px); box-shadow: var(--shadow); }
+.activity-option .act-icon { font-size: 48px; margin-bottom: 12px; }
+.activity-option h3 { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.activity-option p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* ===== INTRO SCREENS ===== */
+.intro-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); text-align: center; }
+.intro-hero { background: linear-gradient(135deg, #4A7C5F 0%, #2D5A3F 100%); padding: 40px 32px 34px; }
+.intro-hero h1 { font-family: 'Nunito', sans-serif; font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+.intro-hero p { color: rgba(255,255,255,0.75); font-size: 13px; }
+.intro-zones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 24px 20px; }
+.intro-zone { border-radius: 12px; padding: 14px 8px; text-align: center; }
+.intro-zone.blue { background: var(--blue-bg); border: 2px solid var(--blue); }
+.intro-zone.green { background: var(--green-bg); border: 2px solid var(--green); }
+.intro-zone.yellow { background: var(--yellow-bg); border: 2px solid var(--yellow); }
+.intro-zone.red { background: var(--red-bg); border: 2px solid var(--red); }
+.intro-zone .zone-emoji { font-size: 26px; margin-bottom: 4px; }
+.intro-zone h3 { font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+.intro-zone.blue h3 { color: var(--blue); }
+.intro-zone.green h3 { color: var(--green); }
+.intro-zone.yellow h3 { color: var(--yellow); }
+.intro-zone.red h3 { color: var(--red); }
+.intro-zone p { font-size: 10px; color: var(--text-muted); line-height: 1.3; }
+.intro-body { padding: 0 28px 28px; }
+.intro-body p { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; line-height: 1.6; }
+
+/* Buttons */
+.btn { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; padding: 12px 32px; border-radius: 12px; border: none; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: linear-gradient(135deg, #4A7C5F, #2D5A3F); color: #fff; box-shadow: 0 4px 14px rgba(74,124,95,0.4); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(74,124,95,0.5); }
+.btn-secondary { background: var(--white); color: var(--text); border: 2px solid #E2E8F0; }
+.btn-secondary:hover { border-color: #94A3B8; background: #F8FAFC; }
+
+/* ===== GAME SCREEN ===== */
+.instruction { text-align: center; margin-bottom: 18px; }
+.instruction h2 { font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.instruction p { font-size: 12px; color: var(--text-muted); }
+
+/* Face/body cards area */
+.cards-area { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; min-height: 110px; padding: 14px; background: var(--white); border-radius: 16px; box-shadow: var(--shadow); border: 2px dashed #CBD5E1; }
+
+/* Face cards (feelings sort) */
+.face-card { width: 96px; height: 106px; background: var(--white); border: 2px solid #E2E8F0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: grab; transition: all 0.2s; user-select: none; -webkit-user-select: none; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.face-card:active { cursor: grabbing; transform: scale(1.08); box-shadow: 0 8px 25px rgba(0,0,0,0.15); z-index: 50; }
+.face-card .emoji { font-size: 38px; line-height: 1; }
+.face-card .label { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* Body sign cards */
+.body-card { width: 180px; background: var(--white); border: 2px solid #E2E8F0; border-radius: 14px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: grab; transition: all 0.2s; user-select: none; -webkit-user-select: none; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.body-card:active { cursor: grabbing; transform: scale(1.05); box-shadow: 0 8px 25px rgba(0,0,0,0.15); z-index: 50; }
+.body-card .body-icon { font-size: 28px; flex-shrink: 0; }
+.body-card .body-text { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.3; }
+
+/* Shared card states */
+.face-card.correct, .body-card.correct { border-color: #22C55E; background: #F0FDF4; animation: popCorrect 0.4s ease; }
+.face-card.wrong, .body-card.wrong { border-color: var(--red); background: #FEF2F2; animation: shake 0.4s ease; }
+.face-card.placed, .body-card.placed { opacity: 0.35; pointer-events: none; transform: scale(0.92); }
+
+/* Drop zones */
+.zones-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.drop-zone { border-radius: 16px; padding: 12px 8px 14px; min-height: 180px; display: flex; flex-direction: column; align-items: center; transition: all 0.2s; border: 3px dashed transparent; }
+.drop-zone h3 { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.8px; }
+.drop-zone .zone-desc { font-size: 9px; color: var(--text-muted); margin-bottom: 8px; text-align: center; line-height: 1.3; }
+.drop-zone .zone-icon { font-size: 22px; margin-bottom: 4px; }
+.drop-zone.blue { background: var(--blue-bg); border-color: var(--blue-light); }
+.drop-zone.blue h3 { color: var(--blue); }
+.drop-zone.green { background: var(--green-bg); border-color: var(--green-light); }
+.drop-zone.green h3 { color: var(--green); }
+.drop-zone.yellow { background: var(--yellow-bg); border-color: var(--yellow-light); }
+.drop-zone.yellow h3 { color: var(--yellow); }
+.drop-zone.red { background: var(--red-bg); border-color: var(--red-light); }
+.drop-zone.red h3 { color: var(--red); }
+.drop-zone.dragover { transform: scale(1.03); border-style: solid; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.drop-zone.blue.dragover { border-color: var(--blue); background: var(--blue-light); }
+.drop-zone.green.dragover { border-color: var(--green); background: var(--green-light); }
+.drop-zone.yellow.dragover { border-color: var(--yellow); background: var(--yellow-light); }
+.drop-zone.red.dragover { border-color: var(--red); background: var(--red-light); }
+.dropped-items { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 6px; }
+.dropped-chip { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; background: rgba(255,255,255,0.7); color: var(--text); display: flex; align-items: center; gap: 4px; }
+.dropped-chip .mini-emoji { font-size: 15px; }
+
+/* Toast */
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--white); border-radius: 14px; padding: 11px 22px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; z-index: 200; transition: transform 0.3s ease; max-width: 90vw; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.correct { border-left: 4px solid #22C55E; }
+.toast.wrong { border-left: 4px solid var(--red); }
+.toast-icon { font-size: 22px; }
+
+/* Results screen */
+.round-complete { background: var(--white); border-radius: 20px; padding: 32px; text-align: center; box-shadow: var(--shadow-lg); }
+.round-complete h2 { font-family: 'Nunito', sans-serif; font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+.round-complete .big-score { font-family: 'Nunito', sans-serif; font-size: 56px; font-weight: 900; color: var(--green); margin: 14px 0; }
+.round-complete .subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+.stars { font-size: 32px; margin-bottom: 16px; letter-spacing: 6px; }
+.result-bar { display: flex; align-items: center; gap: 10px; background: #F8FAFC; border-radius: 10px; padding: 10px 14px; margin-bottom: 6px; text-align: left; }
+.result-bar .r-emoji { font-size: 24px; }
+.result-bar .r-label { font-weight: 600; font-size: 13px; }
+.result-bar .r-zone { font-size: 11px; color: var(--text-muted); }
+.result-bar.r-correct .r-label { color: var(--green); }
+.result-bar.r-wrong .r-label { color: var(--red); }
+.results-list { margin: 16px 0; max-height: 220px; overflow-y: auto; }
+.btn-row { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+
+/* Responsive */
+@media (max-width: 700px) {
+  .zones-grid { grid-template-columns: repeat(2, 1fr); }
+  .intro-zones { grid-template-columns: repeat(2, 1fr); }
+  .activity-cards, .activity-cards[style] { grid-template-columns: 1fr !important; }
+  .face-card { width: 82px; height: 92px; }
+  .face-card .emoji { font-size: 30px; }
+  .body-card { width: 160px; }
+}
+
+/* Animations */
+@keyframes popCorrect {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(0.92); opacity: 0.35; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.face-card, .body-card { animation: fadeIn 0.3s ease backwards; }
+
+/* ===== STRATEGIES QUIZ ===== */
+.scenario-card { background: var(--white); border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; animation: fadeIn 0.4s ease; }
+.scenario-header { padding: 20px 24px 16px; border-bottom: 1px solid #E2E8F0; }
+.scenario-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; }
+.scenario-text { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.5; }
+.scenario-zone-hint { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 20px; margin-top: 8px; }
+.scenario-zone-hint.blue { background: var(--blue-light); color: var(--blue); }
+.scenario-zone-hint.green { background: var(--green-light); color: var(--green); }
+.scenario-zone-hint.yellow { background: var(--yellow-light); color: var(--yellow); }
+.scenario-zone-hint.red { background: var(--red-light); color: var(--red); }
+.strategy-options { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+.strategy-btn { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 2px solid #E2E8F0; border-radius: 12px; background: #FAFBFC; cursor: pointer; transition: all 0.2s; text-align: left; }
+.strategy-btn:hover { border-color: var(--green); background: var(--green-bg); transform: translateX(4px); }
+.strategy-btn .strat-icon { font-size: 28px; flex-shrink: 0; }
+.strategy-btn .strat-text { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.4; }
+.strategy-btn.chosen-correct { border-color: #22C55E; background: #DCFCE7; pointer-events: none; }
+.strategy-btn.chosen-wrong { border-color: var(--red); background: #FEE2E2; pointer-events: none; }
+.strategy-btn.reveal-correct { border-color: #22C55E; background: #DCFCE7; pointer-events: none; }
+.strategy-btn.disabled { pointer-events: none; opacity: 0.5; }
+.strategy-feedback { padding: 0 24px 20px; }
+.strategy-feedback-box { padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; line-height: 1.5; display: none; }
+.strategy-feedback-box.show { display: block; animation: fadeIn 0.3s ease; }
+.strategy-feedback-box.correct { background: #DCFCE7; color: #166534; }
+.strategy-feedback-box.wrong { background: #FEE2E2; color: #991B1B; }
+.strategy-nav { padding: 0 24px 24px; text-align: center; }
+.q-counter { text-align: center; font-size: 12px; color: var(--text-muted); margin-bottom: 16px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <span class="header-icon">🧠</span>
+    <h1>Zones of Regulation</h1>
+  </div>
+  <div class="header-right">
+    <button class="btn-home" id="homeBtn" onclick="goHome()" style="display:none;">🏠 Menu</button>
+    <span class="round-display" id="roundDisplay"></span>
+    <div class="score-display">Score: <span id="scoreDisplay">0</span> / <span id="totalDisplay">0</span></div>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- ===== MAIN MENU ===== -->
+  <div class="screen active" id="menuScreen">
+    <div class="menu-card">
+      <div class="menu-hero">
+        <h1>🎭 Zones of Regulation</h1>
+        <p>Interactive activities to learn about feelings, body signs & strategies</p>
+        <div class="menu-zones-strip">
+          <span>💙</span><span>💚</span><span>💛</span><span>❤️</span>
+        </div>
+      </div>
+      <div class="menu-body">
+        <p>Choose an activity to get started!</p>
+        <div class="activity-cards" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="activity-option" onclick="launchActivity('feelings')">
+            <div class="act-icon">😊</div>
+            <h3>Feelings</h3>
+            <p>Look at faces and drag each feeling into the correct zone</p>
+          </div>
+          <div class="activity-option" onclick="launchActivity('body')">
+            <div class="act-icon">🫀</div>
+            <h3>Body Signs</h3>
+            <p>Match body signals like heartbeat, breathing & energy to each zone</p>
+          </div>
+          <div class="activity-option" onclick="launchActivity('strategies')">
+            <div class="act-icon">🧰</div>
+            <h3>Regulation Strategies</h3>
+            <p>Read a scenario and pick the best strategy to get back on track</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEELINGS INTRO ===== -->
+  <div class="screen" id="feelingsIntro">
+    <div class="intro-card">
+      <div class="intro-hero">
+        <h1>🎭 Feelings Sort</h1>
+        <p>Sort emotions into the right zone!</p>
+      </div>
+      <div class="intro-zones">
+        <div class="intro-zone blue"><div class="zone-emoji">😢</div><h3>Blue Zone</h3><p>Sad, tired, sick, bored</p></div>
+        <div class="intro-zone green"><div class="zone-emoji">😊</div><h3>Green Zone</h3><p>Happy, calm, focused, ready</p></div>
+        <div class="intro-zone yellow"><div class="zone-emoji">😬</div><h3>Yellow Zone</h3><p>Worried, frustrated, silly</p></div>
+        <div class="intro-zone red"><div class="zone-emoji">😡</div><h3>Red Zone</h3><p>Angry, terrified, out of control</p></div>
+      </div>
+      <div class="intro-body">
+        <p>You'll see faces showing different feelings. <strong>Drag each face</strong> into the zone where it belongs!</p>
+        <button class="btn btn-primary" onclick="startGame('feelings')">Let's Go! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BODY SIGNS INTRO ===== -->
+  <div class="screen" id="bodyIntro">
+    <div class="intro-card">
+      <div class="intro-hero">
+        <h1>🫀 Body Signs</h1>
+        <p>Learn what your body does in each zone!</p>
+      </div>
+      <div class="intro-zones">
+        <div class="intro-zone blue"><div class="zone-emoji">🐌</div><h3>Blue Zone</h3><p>Slow heart, droopy body, no energy</p></div>
+        <div class="intro-zone green"><div class="zone-emoji">🧘</div><h3>Green Zone</h3><p>Calm heart, relaxed body, focused</p></div>
+        <div class="intro-zone yellow"><div class="zone-emoji">⚡</div><h3>Yellow Zone</h3><p>Faster heart, sweaty, wriggly</p></div>
+        <div class="intro-zone red"><div class="zone-emoji">🌋</div><h3>Red Zone</h3><p>Racing heart, stiff body, clenched</p></div>
+      </div>
+      <div class="intro-body">
+        <p>Your body gives you clues about how you're feeling. <strong>Drag each body sign</strong> into the zone it belongs to!</p>
+        <button class="btn btn-primary" onclick="startGame('body')">Let's Go! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STRATEGIES INTRO ===== -->
+  <div class="screen" id="strategiesIntro">
+    <div class="intro-card">
+      <div class="intro-hero">
+        <h1>🧰 Regulation Strategies</h1>
+        <p>Learn what to do when you're in each zone!</p>
+      </div>
+      <div class="intro-zones">
+        <div class="intro-zone blue"><div class="zone-emoji">🚶</div><h3>Blue Zone</h3><p>Get moving, talk to someone, have a snack</p></div>
+        <div class="intro-zone green"><div class="zone-emoji">⭐</div><h3>Green Zone</h3><p>Keep going! Use mindfulness to stay here</p></div>
+        <div class="intro-zone yellow"><div class="zone-emoji">🌬️</div><h3>Yellow Zone</h3><p>Deep breaths, take a break, use a fidget</p></div>
+        <div class="intro-zone red"><div class="zone-emoji">🆘</div><h3>Red Zone</h3><p>Stop & breathe, safe space, ask for help</p></div>
+      </div>
+      <div class="intro-body">
+        <p>You'll read a scenario about how someone is feeling. <strong>Pick the best strategy</strong> to help them regulate!</p>
+        <button class="btn btn-primary" onclick="startStrategies()">Let's Go! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STRATEGIES QUIZ SCREEN ===== -->
+  <div class="screen" id="strategiesScreen">
+    <div class="q-counter" id="qCounter">Question 1 of 8</div>
+    <div class="scenario-card" id="scenarioCard"></div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div class="screen" id="gameScreen">
+    <div class="instruction">
+      <h2 id="gameTitle">Drag each card to the correct zone!</h2>
+      <p id="gameSubtitle">Look at the card and drop it where it belongs.</p>
+    </div>
+    <div class="cards-area" id="cardsArea"></div>
+    <div class="zones-grid" id="zonesGrid"></div>
+  </div>
+
+  <!-- ===== RESULTS SCREEN ===== -->
+  <div class="screen" id="resultsScreen">
+    <div class="round-complete">
+      <div class="stars" id="starsDisplay"></div>
+      <h2 id="resultsTitle">Great Job!</h2>
+      <div class="big-score" id="bigScore"></div>
+      <div class="subtitle" id="resultsSubtitle"></div>
+      <div class="results-list" id="resultsList"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goHome()">🏠 Menu</button>
+        <button class="btn btn-secondary" onclick="startGame(currentActivity)">Play Again 🔄</button>
+        <button class="btn btn-primary" onclick="nextRound()">Next Round ➡️</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon"></span>
+  <span id="toastText"></span>
+</div>
+
+<script>
+// ============ DATA ============
+
+const FEELINGS = [
+  // BLUE
+  { emoji: "😢", text: "Sad", zone: "blue" },
+  { emoji: "😴", text: "Tired", zone: "blue" },
+  { emoji: "😔", text: "Down", zone: "blue" },
+  { emoji: "🤒", text: "Sick", zone: "blue" },
+  { emoji: "😐", text: "Bored", zone: "blue" },
+  { emoji: "😞", text: "Disappointed", zone: "blue" },
+  { emoji: "🥱", text: "Exhausted", zone: "blue" },
+  { emoji: "😟", text: "Lonely", zone: "blue" },
+  { emoji: "😶", text: "Shut Down", zone: "blue" },
+  { emoji: "😿", text: "Hopeless", zone: "blue" },
+  // GREEN
+  { emoji: "😊", text: "Happy", zone: "green" },
+  { emoji: "😌", text: "Calm", zone: "green" },
+  { emoji: "🤓", text: "Focused", zone: "green" },
+  { emoji: "😃", text: "Cheerful", zone: "green" },
+  { emoji: "🙂", text: "Content", zone: "green" },
+  { emoji: "😇", text: "Proud", zone: "green" },
+  { emoji: "🧘", text: "Relaxed", zone: "green" },
+  { emoji: "😀", text: "Grateful", zone: "green" },
+  { emoji: "💪", text: "Confident", zone: "green" },
+  { emoji: "👍", text: "Ready", zone: "green" },
+  // YELLOW
+  { emoji: "😬", text: "Nervous", zone: "yellow" },
+  { emoji: "😤", text: "Frustrated", zone: "yellow" },
+  { emoji: "🤪", text: "Silly", zone: "yellow" },
+  { emoji: "😲", text: "Surprised", zone: "yellow" },
+  { emoji: "😰", text: "Anxious", zone: "yellow" },
+  { emoji: "🤭", text: "Embarrassed", zone: "yellow" },
+  { emoji: "🥺", text: "Overwhelmed", zone: "yellow" },
+  { emoji: "😵‍💫", text: "Confused", zone: "yellow" },
+  { emoji: "🤨", text: "Suspicious", zone: "yellow" },
+  { emoji: "😮", text: "Shocked", zone: "yellow" },
+  { emoji: "🤩", text: "Hyper-Excited", zone: "yellow" },
+  { emoji: "😣", text: "Stressed", zone: "yellow" },
+  // RED
+  { emoji: "😡", text: "Furious", zone: "red" },
+  { emoji: "🤬", text: "Enraged", zone: "red" },
+  { emoji: "😱", text: "Terrified", zone: "red" },
+  { emoji: "🤯", text: "Explosive", zone: "red" },
+  { emoji: "😈", text: "Out of Control", zone: "red" },
+  { emoji: "😭", text: "Devastated", zone: "red" },
+  { emoji: "🥵", text: "Meltdown", zone: "red" },
+  { emoji: "👊", text: "Aggressive", zone: "red" },
+  { emoji: "🫨", text: "Panicking", zone: "red" },
+];
+
+const BODY_SIGNS = [
+  // BLUE — low energy, slow
+  { emoji: "💙", icon: "🫀", text: "My heart beats slowly", zone: "blue" },
+  { emoji: "💙", icon: "🧍", text: "My body is droopy and heavy", zone: "blue" },
+  { emoji: "💙", icon: "🔋", text: "I have no energy", zone: "blue" },
+  { emoji: "💙", icon: "🧠", text: "My brain is slow, I can't think clearly", zone: "blue" },
+  { emoji: "💙", icon: "😴", text: "I want to rest", zone: "blue" },
+  { emoji: "💙", icon: "🤕", text: "I might feel uncomfortable or sore", zone: "blue" },
+  { emoji: "💙", icon: "🌫️", text: "Everything feels foggy", zone: "blue" },
+  { emoji: "💙", icon: "🐌", text: "I move very slowly", zone: "blue" },
+  // GREEN — regulated, calm
+  { emoji: "💚", icon: "🫀", text: "My heart beats calmly", zone: "green" },
+  { emoji: "💚", icon: "🧘", text: "My body is relaxed", zone: "green" },
+  { emoji: "💚", icon: "😌", text: "I feel calm inside", zone: "green" },
+  { emoji: "💚", icon: "📚", text: "I can focus and learn", zone: "green" },
+  { emoji: "💚", icon: "🌬️", text: "My breathing is slow and deep", zone: "green" },
+  { emoji: "💚", icon: "🤝", text: "I can help others", zone: "green" },
+  { emoji: "💚", icon: "😊", text: "I feel comfortable in my body", zone: "green" },
+  { emoji: "💚", icon: "💡", text: "My thoughts are clear", zone: "green" },
+  // YELLOW — heightened, losing some control
+  { emoji: "💛", icon: "🫀", text: "My heart beats fast", zone: "yellow" },
+  { emoji: "💛", icon: "🤸", text: "My body is busy and wriggly", zone: "yellow" },
+  { emoji: "💛", icon: "😰", text: "I might have extra feelings", zone: "yellow" },
+  { emoji: "💛", icon: "🫲", text: "My hands are sweaty", zone: "yellow" },
+  { emoji: "💛", icon: "💨", text: "My breathing is fast", zone: "yellow" },
+  { emoji: "💛", icon: "💭", text: "I have lots of thoughts in my head", zone: "yellow" },
+  { emoji: "💛", icon: "🦋", text: "I feel butterflies in my tummy", zone: "yellow" },
+  { emoji: "💛", icon: "👀", text: "I can't sit still, I look around a lot", zone: "yellow" },
+  // RED — extreme, out of control
+  { emoji: "❤️", icon: "🫀", text: "My heart beats really really fast", zone: "red" },
+  { emoji: "❤️", icon: "🧊", text: "My body will be stiff", zone: "red" },
+  { emoji: "❤️", icon: "🌋", text: "I will have BIG feelings", zone: "red" },
+  { emoji: "❤️", icon: "✊", text: "My hands are clenched and hot", zone: "red" },
+  { emoji: "❤️", icon: "😮‍💨", text: "I am breathing really really fast and shallow", zone: "red" },
+  { emoji: "❤️", icon: "🌀", text: "I can't control my thoughts", zone: "red" },
+  { emoji: "❤️", icon: "🥵", text: "My face feels hot and red", zone: "red" },
+  { emoji: "❤️", icon: "💢", text: "I feel like I might explode", zone: "red" },
+];
+
+const ZONE_NAMES = { blue: "Blue Zone", green: "Green Zone", yellow: "Yellow Zone", red: "Red Zone" };
+const ZONE_DESCS_FEELINGS = {
+  blue: "Low energy: sad, tired, sick, bored",
+  green: "Just right: happy, calm, focused",
+  yellow: "Heightened: worried, frustrated, excited",
+  red: "Extreme: furious, terrified, out of control"
+};
+const ZONE_DESCS_BODY = {
+  blue: "Slow, heavy, low energy",
+  green: "Calm, relaxed, steady",
+  yellow: "Faster, wriggly, busy",
+  red: "Racing, stiff, explosive"
+};
+const ZONE_ICONS = { blue: "💙", green: "💚", yellow: "💛", red: "❤️" };
+
+// ============ STATE ============
+let currentActivity = null; // 'feelings' or 'body'
+let currentRound = 0;
+let totalScore = 0;
+let totalAttempts = 0;
+let roundItems = [];
+let roundResults = [];
+let answeredCount = 0;
+let draggedId = null;
+
+// Touch drag
+let touchDragEl = null;
+let touchClone = null;
+let touchOffsetX = 0, touchOffsetY = 0;
+
+// ============ NAVIGATION ============
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome() {
+  currentActivity = null;
+  currentRound = 0;
+  totalScore = 0;
+  totalAttempts = 0;
+  document.getElementById('scoreDisplay').textContent = '0';
+  document.getElementById('totalDisplay').textContent = '0';
+  document.getElementById('roundDisplay').textContent = '';
+  document.getElementById('homeBtn').style.display = 'none';
+  showScreen('menuScreen');
+}
+
+function launchActivity(type) {
+  currentActivity = type;
+  currentRound = 0;
+  totalScore = 0;
+  totalAttempts = 0;
+  document.getElementById('scoreDisplay').textContent = '0';
+  document.getElementById('totalDisplay').textContent = '0';
+  document.getElementById('homeBtn').style.display = 'inline-block';
+  if (type === 'feelings') showScreen('feelingsIntro');
+  else if (type === 'body') showScreen('bodyIntro');
+  else if (type === 'strategies') showScreen('strategiesIntro');
+}
+
+// ============ GAME ============
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickItems() {
+  const pool = currentActivity === 'feelings' ? FEELINGS : BODY_SIGNS;
+  const byZone = { blue: [], green: [], yellow: [], red: [] };
+  pool.forEach(item => byZone[item.zone].push(item));
+  let picked = [];
+  Object.keys(byZone).forEach(z => {
+    picked.push(...shuffle(byZone[z]).slice(0, 2));
+  });
+  return shuffle(picked);
+}
+
+function buildZones() {
+  const grid = document.getElementById('zonesGrid');
+  const descs = currentActivity === 'feelings' ? ZONE_DESCS_FEELINGS : ZONE_DESCS_BODY;
+  grid.innerHTML = '';
+  ['blue','green','yellow','red'].forEach(z => {
+    const div = document.createElement('div');
+    div.className = 'drop-zone ' + z;
+    div.id = 'zone-' + z;
+    div.innerHTML = `
+      <div class="zone-icon">${ZONE_ICONS[z]}</div>
+      <h3>${ZONE_NAMES[z]}</h3>
+      <div class="zone-desc">${descs[z]}</div>
+      <div class="dropped-items" id="dropped-${z}"></div>
+    `;
+    div.addEventListener('dragover', handleDragOver);
+    div.addEventListener('dragleave', handleDragLeave);
+    div.addEventListener('drop', function(e) { handleDrop(e, z); });
+    grid.appendChild(div);
+  });
+}
+
+function startGame(type) {
+  if (type) currentActivity = type;
+  currentRound++;
+  answeredCount = 0;
+  roundResults = [];
+  roundItems = pickItems();
+
+  document.getElementById('homeBtn').style.display = 'inline-block';
+  document.getElementById('roundDisplay').textContent = 'Round ' + currentRound;
+  document.getElementById('totalDisplay').textContent = totalAttempts;
+
+  if (currentActivity === 'feelings') {
+    document.getElementById('gameTitle').textContent = 'Drag each face to the correct zone!';
+    document.getElementById('gameSubtitle').textContent = 'Look at the expression and feeling, then drop it where it belongs.';
+  } else {
+    document.getElementById('gameTitle').textContent = 'Drag each body sign to the correct zone!';
+    document.getElementById('gameSubtitle').textContent = 'Think about what your body does in each zone.';
+  }
+
+  buildZones();
+
+  const area = document.getElementById('cardsArea');
+  area.innerHTML = '';
+  roundItems.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.dataset.id = i;
+    card.style.animationDelay = (i * 0.05) + 's';
+
+    if (currentActivity === 'feelings') {
+      card.className = 'face-card';
+      card.innerHTML = `<div class="emoji">${item.emoji}</div><div class="label">${item.text}</div>`;
+    } else {
+      card.className = 'body-card';
+      card.innerHTML = `<div class="body-icon">${item.icon}</div><div class="body-text">${item.text}</div>`;
+    }
+
+    card.draggable = true;
+    card.addEventListener('dragstart', (e) => {
+      draggedId = i;
+      e.dataTransfer.setData('text/plain', i);
+      setTimeout(() => card.style.opacity = '0.3', 0);
+    });
+    card.addEventListener('dragend', () => {
+      card.style.opacity = card.classList.contains('placed') ? '0.35' : '1';
+    });
+    card.addEventListener('touchstart', handleTouchStart, { passive: false });
+    card.addEventListener('touchmove', handleTouchMove, { passive: false });
+    card.addEventListener('touchend', handleTouchEnd, { passive: false });
+    area.appendChild(card);
+  });
+
+  showScreen('gameScreen');
+}
+
+// ============ DRAG & DROP ============
+
+function handleDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('dragover'); }
+function handleDragLeave(e) { e.currentTarget.classList.remove('dragover'); }
+function handleDrop(e, zoneName) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('dragover');
+  const id = e.dataTransfer ? e.dataTransfer.getData('text/plain') : draggedId;
+  processAnswer(id, zoneName);
+}
+
+// ============ TOUCH SUPPORT ============
+
+function handleTouchStart(e) {
+  const card = e.target.closest('.face-card, .body-card');
+  if (!card || card.classList.contains('placed')) return;
+  e.preventDefault();
+  touchDragEl = card;
+  draggedId = card.dataset.id;
+  const touch = e.touches[0];
+  const rect = card.getBoundingClientRect();
+  touchOffsetX = touch.clientX - rect.left;
+  touchOffsetY = touch.clientY - rect.top;
+  touchClone = card.cloneNode(true);
+  touchClone.style.cssText = `position:fixed;width:${rect.width}px;height:${rect.height}px;z-index:1000;pointer-events:none;opacity:0.9;transform:scale(1.08);box-shadow:0 8px 25px rgba(0,0,0,0.2);left:${touch.clientX - touchOffsetX}px;top:${touch.clientY - touchOffsetY}px;`;
+  document.body.appendChild(touchClone);
+  card.style.opacity = '0.3';
+}
+
+function handleTouchMove(e) {
+  if (!touchClone) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  touchClone.style.left = (touch.clientX - touchOffsetX) + 'px';
+  touchClone.style.top = (touch.clientY - touchOffsetY) + 'px';
+  document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('dragover'));
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  if (el) { const zone = el.closest('.drop-zone'); if (zone) zone.classList.add('dragover'); }
+}
+
+function handleTouchEnd(e) {
+  if (!touchClone) return;
+  const touch = e.changedTouches[0];
+  document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('dragover'));
+  if (touchClone.parentNode) touchClone.parentNode.removeChild(touchClone);
+  touchClone = null;
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  if (el) {
+    const zone = el.closest('.drop-zone');
+    if (zone) { processAnswer(draggedId, zone.id.replace('zone-', '')); }
+    else { touchDragEl.style.opacity = '1'; }
+  } else { touchDragEl.style.opacity = '1'; }
+  touchDragEl = null; draggedId = null;
+}
+
+// ============ ANSWER PROCESSING ============
+
+function processAnswer(id, chosenZone) {
+  const idx = parseInt(id);
+  const item = roundItems[idx];
+  if (!item) return;
+  const cardClass = currentActivity === 'feelings' ? '.face-card' : '.body-card';
+  const card = document.querySelector(`${cardClass}[data-id="${idx}"]`);
+  if (!card || card.classList.contains('placed')) return;
+
+  const correct = item.zone === chosenZone;
+  totalAttempts++;
+  if (correct) totalScore++;
+  document.getElementById('scoreDisplay').textContent = totalScore;
+  document.getElementById('totalDisplay').textContent = totalAttempts;
+
+  card.classList.add(correct ? 'correct' : 'wrong');
+  card.classList.add('placed');
+  card.style.opacity = '0.35';
+
+  const targetZone = correct ? chosenZone : item.zone;
+  const droppedArea = document.getElementById('dropped-' + targetZone);
+  const chip = document.createElement('div');
+  chip.className = 'dropped-chip';
+  const icon = currentActivity === 'feelings' ? item.emoji : item.icon;
+  const label = currentActivity === 'feelings' ? item.text : item.text.substring(0, 20) + (item.text.length > 20 ? '…' : '');
+  chip.innerHTML = `<span class="mini-emoji">${icon}</span> ${label}`;
+  droppedArea.appendChild(chip);
+
+  showToast(correct, item, chosenZone);
+  roundResults.push({ item, chosenZone, correct });
+  answeredCount++;
+
+  if (answeredCount >= roundItems.length) {
+    setTimeout(showResults, 1200);
+  }
+}
+
+function showToast(correct, item, chosenZone) {
+  const toast = document.getElementById('toast');
+  toast.className = 'toast ' + (correct ? 'correct' : 'wrong');
+  document.getElementById('toastIcon').textContent = correct ? '✅' : '❌';
+  const name = currentActivity === 'feelings' ? `"${item.text}"` : `"${item.text}"`;
+  document.getElementById('toastText').textContent = correct
+    ? `Yes! ${name} is in the ${ZONE_NAMES[item.zone]}!`
+    : `${name} belongs in the ${ZONE_NAMES[item.zone]}.`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function showResults() {
+  const correctCount = roundResults.filter(r => r.correct).length;
+  const total = roundResults.length;
+  const pct = Math.round((correctCount / total) * 100);
+  const starCount = pct >= 100 ? 3 : pct >= 75 ? 2 : pct >= 50 ? 1 : 0;
+  document.getElementById('starsDisplay').textContent = '⭐'.repeat(starCount) + '☆'.repeat(3 - starCount);
+  const titles = ['Keep Practicing! 💪', 'Nice Try! 👏', 'Great Job! 🎉', 'Perfect! 🏆'];
+  document.getElementById('resultsTitle').textContent = titles[starCount];
+  document.getElementById('bigScore').textContent = correctCount + ' / ' + total;
+  document.getElementById('resultsSubtitle').textContent = `You got ${pct}% correct in Round ${currentRound}!`;
+
+  const list = document.getElementById('resultsList');
+  list.innerHTML = '';
+  roundResults.forEach(r => {
+    const bar = document.createElement('div');
+    bar.className = 'result-bar ' + (r.correct ? 'r-correct' : 'r-wrong');
+    const icon = currentActivity === 'feelings' ? r.item.emoji : r.item.icon;
+    bar.innerHTML = `
+      <span class="r-emoji">${icon}</span>
+      <div>
+        <div class="r-label">${r.correct ? '✓' : '✗'} ${r.item.text}</div>
+        <div class="r-zone">${r.correct ? ZONE_NAMES[r.item.zone] : 'You said ' + ZONE_NAMES[r.chosenZone] + ' → Correct: ' + ZONE_NAMES[r.item.zone]}</div>
+      </div>
+    `;
+    list.appendChild(bar);
+  });
+  showScreen('resultsScreen');
+}
+
+function nextRound() {
+  if (currentActivity === 'strategies') { startStrategies(); }
+  else { startGame(currentActivity); }
+}
+
+// ============ STRATEGIES QUIZ ============
+
+const SCENARIOS = [
+  // BLUE zone scenarios
+  { scenario: "You've been sitting at your desk all morning and you feel really tired. Your body is heavy and you can't focus on anything.", zone: "blue",
+    correct: { icon: "🚶", text: "Get up and do some jumping jacks or go for a short walk to wake your body up" },
+    wrong: [
+      { icon: "🧘", text: "Sit quietly and do some deep breathing" },
+      { icon: "🆘", text: "Go to your safe space and lie down" },
+      { icon: "📖", text: "Keep trying to read — just push through it" }
+    ]},
+  { scenario: "You feel sad because your best friend is away sick today. You don't feel like doing anything and your body feels droopy.", zone: "blue",
+    correct: { icon: "💬", text: "Talk to another friend or tell your teacher how you're feeling" },
+    wrong: [
+      { icon: "✋", text: "Stop what you're doing and count to 10" },
+      { icon: "🧸", text: "Squeeze a stress ball really hard" },
+      { icon: "😶", text: "Just sit by yourself and wait until home time" }
+    ]},
+  { scenario: "It's Monday morning and you feel really low on energy. Your brain feels foggy and you can't think clearly.", zone: "blue",
+    correct: { icon: "🥤", text: "Have a drink of water and a healthy snack to boost your energy" },
+    wrong: [
+      { icon: "😤", text: "Do some wall push-ups to release anger" },
+      { icon: "🎵", text: "Put on your noise-cancelling headphones" },
+      { icon: "💤", text: "Put your head on the desk and close your eyes" }
+    ]},
+  { scenario: "You feel bored during a long car ride. You have no energy and everything feels slow.", zone: "blue",
+    correct: { icon: "🎵", text: "Listen to some upbeat music or play an engaging game to energize yourself" },
+    wrong: [
+      { icon: "🌬️", text: "Take 5 slow deep breaths" },
+      { icon: "🗣️", text: "Yell really loud to wake yourself up" },
+      { icon: "🧘", text: "Close your eyes and meditate" }
+    ]},
+
+  // GREEN zone scenarios
+  { scenario: "You're having a good day at school. You feel calm, focused, and ready to learn. Your body feels comfortable.", zone: "green",
+    correct: { icon: "⭐", text: "Keep doing what you're doing! Notice how good this feels so you can find this zone again" },
+    wrong: [
+      { icon: "🏃", text: "Go run around outside to get more energy" },
+      { icon: "🆘", text: "Ask your teacher for a break" },
+      { icon: "🧊", text: "Splash cold water on your face" }
+    ]},
+  { scenario: "You just finished a really fun activity with your class. You feel happy and your breathing is calm and steady.", zone: "green",
+    correct: { icon: "🙏", text: "Take a mindful moment — notice how your body feels and be grateful for it" },
+    wrong: [
+      { icon: "🤸", text: "Do jumping jacks to keep the energy going" },
+      { icon: "😤", text: "Squeeze a stress ball to stay calm" },
+      { icon: "🗣️", text: "Tell everyone how great you feel really loudly" }
+    ]},
+
+  // YELLOW zone scenarios
+  { scenario: "You have a big test coming up and your tummy has butterflies. Your hands are a bit sweaty and you can't stop thinking about it.", zone: "yellow",
+    correct: { icon: "🌬️", text: "Take 5 slow, deep breaths — in through your nose, out through your mouth" },
+    wrong: [
+      { icon: "🏃", text: "Run around the classroom to burn off energy" },
+      { icon: "📱", text: "Try not to think about it and distract yourself with a game" },
+      { icon: "⭐", text: "Just keep going — you're in the green zone" }
+    ]},
+  { scenario: "Someone accidentally bumped into you in the hallway and you feel frustrated. Your body is getting tense and wriggly.", zone: "yellow",
+    correct: { icon: "🔢", text: "Count slowly to 10 in your head and take a short break before reacting" },
+    wrong: [
+      { icon: "🗣️", text: "Yell at them to watch where they're going" },
+      { icon: "💤", text: "Go lie down because you're tired" },
+      { icon: "🏃", text: "Run away as fast as you can" }
+    ]},
+  { scenario: "You're getting really excited about a party this weekend. You're fidgeting, talking fast, and finding it hard to sit still.", zone: "yellow",
+    correct: { icon: "🤲", text: "Use a fidget tool or squeeze a stress ball to help your body settle" },
+    wrong: [
+      { icon: "🗣️", text: "Tell everyone about the party as loudly as you can" },
+      { icon: "💤", text: "Put your head down and try to sleep" },
+      { icon: "🍫", text: "Eat some lollies to celebrate early" }
+    ]},
+  { scenario: "You're worried about reading out loud in front of the class. Your heart is beating faster and you have lots of racing thoughts.", zone: "yellow",
+    correct: { icon: "💬", text: "Talk to your teacher about how you're feeling — they can help you feel more comfortable" },
+    wrong: [
+      { icon: "😶", text: "Don't say anything and hope they skip you" },
+      { icon: "🏃", text: "Leave the classroom" },
+      { icon: "⭐", text: "You're fine — just ignore the feelings" }
+    ]},
+
+  // RED zone scenarios
+  { scenario: "Someone broke your favourite thing on purpose. You feel FURIOUS. Your hands are clenched, your face is hot, and you feel like you might explode.", zone: "red",
+    correct: { icon: "🏠", text: "Go to your safe space or calm-down corner — remove yourself from the situation first" },
+    wrong: [
+      { icon: "🗣️", text: "Yell at them and tell them how angry you are right now" },
+      { icon: "📖", text: "Sit down and try to read a book" },
+      { icon: "🤷", text: "Just ignore it — it's not a big deal" }
+    ]},
+  { scenario: "You're having a meltdown. You're crying really hard, your whole body is shaking, and you can't control your thoughts at all.", zone: "red",
+    correct: { icon: "🆘", text: "Ask a trusted adult for help — you need someone to support you right now" },
+    wrong: [
+      { icon: "🧘", text: "Try to meditate and find your calm" },
+      { icon: "📝", text: "Write about your feelings in a journal" },
+      { icon: "🎵", text: "Put on some happy music and dance" }
+    ]},
+  { scenario: "You're so angry during a game that you feel like hitting something. Your body is stiff, your breathing is really really fast, and you can't think straight.", zone: "red",
+    correct: { icon: "💪", text: "Do wall push-ups or stomp your feet — release the energy safely with your body" },
+    wrong: [
+      { icon: "🎮", text: "Keep playing the game and try harder" },
+      { icon: "🗣️", text: "Tell everyone the game is unfair" },
+      { icon: "🔢", text: "Count to 10" }
+    ]},
+  { scenario: "You're terrified because there was a really loud noise. Your heart is racing really really fast and you feel frozen and panicky.", zone: "red",
+    correct: { icon: "🧸", text: "Find a safe adult, use slow deep breaths, and hold something comforting until your body calms" },
+    wrong: [
+      { icon: "🏃", text: "Run as fast as you can" },
+      { icon: "📱", text: "Play a game on your phone to distract yourself" },
+      { icon: "⭐", text: "Just tell yourself it's fine and carry on" }
+    ]},
+];
+
+let stratQuestions = [];
+let stratIndex = 0;
+let stratScore = 0;
+let stratTotal = 0;
+let stratResults = [];
+
+function startStrategies() {
+  currentActivity = 'strategies';
+  currentRound++;
+  stratIndex = 0;
+  stratScore = 0;
+  stratTotal = 0;
+  stratResults = [];
+
+  // Pick 8 questions: 2 per zone
+  const byZone = { blue: [], green: [], yellow: [], red: [] };
+  SCENARIOS.forEach(s => byZone[s.zone].push(s));
+  stratQuestions = [];
+  Object.keys(byZone).forEach(z => {
+    stratQuestions.push(...shuffle(byZone[z]).slice(0, 2));
+  });
+  stratQuestions = shuffle(stratQuestions);
+  stratTotal = stratQuestions.length;
+
+  document.getElementById('homeBtn').style.display = 'inline-block';
+  document.getElementById('roundDisplay').textContent = 'Round ' + currentRound;
+  document.getElementById('scoreDisplay').textContent = '0';
+  document.getElementById('totalDisplay').textContent = '0';
+
+  renderStratQuestion();
+  showScreen('strategiesScreen');
+}
+
+function renderStratQuestion() {
+  const q = stratQuestions[stratIndex];
+  document.getElementById('qCounter').textContent = `Question ${stratIndex + 1} of ${stratTotal}`;
+
+  // Build shuffled options
+  const options = shuffle([
+    { ...q.correct, isCorrect: true },
+    ...q.wrong.map(w => ({ ...w, isCorrect: false }))
+  ]);
+
+  const card = document.getElementById('scenarioCard');
+  card.innerHTML = `
+    <div class="scenario-header">
+      <div class="scenario-label">📖 Scenario</div>
+      <div class="scenario-text">${q.scenario}</div>
+      <span class="scenario-zone-hint ${q.zone}">${ZONE_NAMES[q.zone]}</span>
+    </div>
+    <div class="strategy-options" id="stratOptions">
+      ${options.map((o, i) => `
+        <div class="strategy-btn" data-idx="${i}" data-correct="${o.isCorrect}" onclick="pickStrategy(this)">
+          <span class="strat-icon">${o.icon}</span>
+          <span class="strat-text">${o.text}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="strategy-feedback">
+      <div class="strategy-feedback-box" id="stratFeedback"></div>
+    </div>
+    <div class="strategy-nav" id="stratNav" style="display:none;">
+      <button class="btn btn-primary" onclick="nextStratQuestion()">${stratIndex < stratTotal - 1 ? 'Next Question ➡️' : 'See Results 🏆'}</button>
+    </div>
+  `;
+}
+
+function pickStrategy(btn) {
+  const isCorrect = btn.dataset.correct === 'true';
+  const allBtns = document.querySelectorAll('#stratOptions .strategy-btn');
+
+  // Disable all buttons
+  allBtns.forEach(b => {
+    if (b.dataset.correct === 'true') {
+      b.classList.add('reveal-correct');
+    } else if (b === btn && !isCorrect) {
+      b.classList.add('chosen-wrong');
+    } else {
+      b.classList.add('disabled');
+    }
+  });
+
+  if (isCorrect) {
+    btn.classList.remove('reveal-correct');
+    btn.classList.add('chosen-correct');
+  }
+
+  // Update score
+  if (isCorrect) stratScore++;
+  totalScore = stratScore;
+  totalAttempts = stratIndex + 1;
+  document.getElementById('scoreDisplay').textContent = stratScore;
+  document.getElementById('totalDisplay').textContent = totalAttempts;
+
+  // Show feedback
+  const fb = document.getElementById('stratFeedback');
+  const q = stratQuestions[stratIndex];
+  if (isCorrect) {
+    fb.className = 'strategy-feedback-box correct show';
+    fb.textContent = "✅ That's right! Great strategy choice for the " + ZONE_NAMES[q.zone] + "!";
+  } else {
+    fb.className = 'strategy-feedback-box wrong show';
+    fb.innerHTML = "❌ Not quite. The best strategy here is: <strong>" + q.correct.text + "</strong>";
+  }
+
+  // Track result
+  stratResults.push({
+    scenario: q.scenario.substring(0, 60) + '…',
+    zone: q.zone,
+    correct: isCorrect,
+    correctStrategy: q.correct.text
+  });
+
+  // Show next button
+  document.getElementById('stratNav').style.display = 'block';
+}
+
+function nextStratQuestion() {
+  stratIndex++;
+  if (stratIndex >= stratTotal) {
+    showStratResults();
+  } else {
+    renderStratQuestion();
+  }
+}
+
+function showStratResults() {
+  const pct = Math.round((stratScore / stratTotal) * 100);
+  const starCount = pct >= 100 ? 3 : pct >= 75 ? 2 : pct >= 50 ? 1 : 0;
+  document.getElementById('starsDisplay').textContent = '⭐'.repeat(starCount) + '☆'.repeat(3 - starCount);
+  const titles = ['Keep Practicing! 💪', 'Nice Try! 👏', 'Great Job! 🎉', 'Perfect! 🏆'];
+  document.getElementById('resultsTitle').textContent = titles[starCount];
+  document.getElementById('bigScore').textContent = stratScore + ' / ' + stratTotal;
+  document.getElementById('resultsSubtitle').textContent = `You got ${pct}% correct in Round ${currentRound}!`;
+
+  const list = document.getElementById('resultsList');
+  list.innerHTML = '';
+  stratResults.forEach(r => {
+    const bar = document.createElement('div');
+    bar.className = 'result-bar ' + (r.correct ? 'r-correct' : 'r-wrong');
+    bar.innerHTML = `
+      <span class="r-emoji">${r.correct ? '✅' : '❌'}</span>
+      <div>
+        <div class="r-label">${r.correct ? '✓' : '✗'} ${r.scenario}</div>
+        <div class="r-zone">${ZONE_NAMES[r.zone]}${r.correct ? '' : ' → Best: ' + r.correctStrategy.substring(0, 50) + '…'}</div>
+      </div>
+    `;
+    list.appendChild(bar);
+  });
+  showScreen('resultsScreen');
+}
+</script>
+
+</body>
+</html>
